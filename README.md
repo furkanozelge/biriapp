@@ -1,79 +1,55 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+<div align="center">
 
-# Getting Started
+# BiriApp
 
->**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
+**A social events app: find what's happening in a city, join in, and talk to the people going.**
 
-## Step 1: Start the Metro Server
+<img src="https://img.shields.io/badge/React%20Native-0.76-61DAFB?style=flat-square&logo=react&logoColor=black"/>
+<img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white"/>
+<img src="https://img.shields.io/badge/platform-iOS%20%C2%B7%20Android-111111?style=flat-square"/>
 
-First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
+</div>
 
-To start Metro, run the following command from the _root_ of your React Native project:
+---
+
+## Features
+
+- **Browse by place** – pick a country, then a city, and see its upcoming events
+- **Events** – event detail pages, creating your own events, and a "My Events" tab
+- **Chat** – conversation list and one-to-one chat screens
+- **Profiles** – your own profile, other users' profiles and settings
+- **Auth** – login and registration with floating-label form inputs
+- Dark theme with a single purple accent, bottom-tab navigation and native stack transitions
+
+## Stack
+
+| Layer | Tech |
+| --- | --- |
+| App | React Native 0.76, TypeScript |
+| Navigation | React Navigation 7 (native stack + bottom tabs) |
+| UI | Custom theme, Material Community Icons |
+| API | [biriapp-backend](https://github.com/furkanozelge/biriapp-backend): Express, MongoDB |
+
+## Structure
+
+```
+src/
+  App.tsx            navigation setup (auth stack + main tabs)
+  theme.ts           colours and spacing
+  screens/           Login, Register, Countries, CityEvents, EventDetail,
+                     CreateEvent, MyEvents, Chat, ChatDetail, Profile,
+                     UserProfile, Settings
+  components/        shared UI (FloatingLabelInput)
+  data/              country and city seed data
+```
+
+## Run locally
 
 ```bash
-# using npm
+npm install
+cd ios && bundle install && bundle exec pod install && cd ..   # iOS only
 npm start
-
-# OR using Yarn
-yarn start
+npm run ios      # or: npm run android
 ```
 
-## Step 2: Start your Application
-
-Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
-
-### For Android
-
-```bash
-# using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### For iOS
-
-```bash
-# using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
-
-This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
-
-## Step 3: Modifying your App
-
-Now that you have successfully run the app, let's modify it.
-
-1. Open `App.tsx` in your text editor of choice and edit some lines.
-2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
-
-   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Requires Node 18+ and a working React Native environment ([setup guide](https://reactnative.dev/docs/set-up-your-environment)).
